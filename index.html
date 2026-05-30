@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora financiera personal</title>
+    <link rel="stylesheet" href="assets/css/main.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Calculadora financiera personal</h1>
+      <p class="app-header__intro">
+        Registra tus ingresos y gastos del mes. El balance y el ahorro mensual se
+        calculan automáticamente. Tus datos se guardan en este dispositivo.
+      </p>
+    </header>
+
+    <main class="app-main">
+      <section class="resumen" aria-labelledby="resumen-titulo">
+        <h2 id="resumen-titulo" class="resumen__titulo">Resumen del mes</h2>
+        <div class="resumen__grid">
+          <article class="resumen__tarjeta">
+            <h3 class="resumen__etiqueta">Ingresos totales</h3>
+            <p class="resumen__valor" id="total-ingresos" aria-live="polite">
+              0,00 €
+            </p>
+          </article>
+          <article class="resumen__tarjeta">
+            <h3 class="resumen__etiqueta">Gastos totales</h3>
+            <p class="resumen__valor" id="total-gastos" aria-live="polite">
+              0,00 €
+            </p>
+          </article>
+          <article class="resumen__tarjeta resumen__tarjeta--balance">
+            <h3 class="resumen__etiqueta">Balance</h3>
+            <p class="resumen__valor" id="total-balance" aria-live="polite">
+              0,00 €
+            </p>
+          </article>
+          <article class="resumen__tarjeta resumen__tarjeta--ahorro">
+            <h3 class="resumen__etiqueta">Ahorro mensual</h3>
+            <p class="resumen__valor" id="total-ahorro" aria-live="polite">
+              0,00 €
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="variante" aria-labelledby="variante-titulo">
+        <h2 id="variante-titulo" class="variante__titulo">Tipo de formulario</h2>
+        <fieldset class="variante__fieldset">
+          <legend class="variante__legend">Elige cómo quieres introducir los datos</legend>
+          <div class="variante__opciones">
+            <label class="variante__label">
+              <input
+                type="radio"
+                name="modo-formulario"
+                value="detallado"
+                class="variante__radio"
+                checked
+              />
+              <span>Detallado (por conceptos)</span>
+            </label>
+            <label class="variante__label">
+              <input
+                type="radio"
+                name="modo-formulario"
+                value="rapido"
+                class="variante__radio"
+              />
+              <span>Rápido (totales)</span>
+            </label>
+          </div>
+        </fieldset>
+      </section>
+
+      <div id="panel-formularios" class="paneles-formulario">
+        <section
+          id="panel-detallado"
+          class="panel-detallado"
+          aria-labelledby="detallado-titulo"
+        >
+          <h2 id="detallado-titulo" class="panel-detallado__titulo">
+            Formulario detallado
+          </h2>
+          <div class="panel-detallado__columnas">
+            <div class="lista-bloque">
+              <h3 class="lista-bloque__titulo">Ingresos</h3>
+              <p
+                id="error-detallado-ingreso"
+                class="mensaje-error"
+                role="alert"
+                hidden
+              ></p>
+              <form id="form-detallado-ingreso" class="form-linea" novalidate>
+                <div class="form-linea__campos">
+                  <label class="form-linea__label" for="input-ingreso-concepto">
+                    Concepto
+                  </label>
+                  <input
+                    id="input-ingreso-concepto"
+                    name="concepto"
+                    type="text"
+                    class="form-linea__input"
+                    autocomplete="off"
+                    maxlength="120"
+                  />
+                  <label class="form-linea__label" for="input-ingreso-importe">
+                    Importe (€)
+                  </label>
+                  <input
+                    id="input-ingreso-importe"
+                    name="importe"
+                    type="text"
+                    inputmode="decimal"
+                    class="form-linea__input"
+                    autocomplete="off"
+                  />
+                </div>
+                <button type="submit" class="boton boton--primario">
+                  Añadir ingreso
+                </button>
+              </form>
+              <ul id="lista-ingresos" class="lista-items"></ul>
+            </div>
+            <div class="lista-bloque">
+              <h3 class="lista-bloque__titulo">Gastos</h3>
+              <p
+                id="error-detallado-gasto"
+                class="mensaje-error"
+                role="alert"
+                hidden
+              ></p>
+              <form id="form-detallado-gasto" class="form-linea" novalidate>
+                <div class="form-linea__campos">
+                  <label class="form-linea__label" for="input-gasto-concepto">
+                    Concepto
+                  </label>
+                  <input
+                    id="input-gasto-concepto"
+                    name="concepto"
+                    type="text"
+                    class="form-linea__input"
+                    autocomplete="off"
+                    maxlength="120"
+                  />
+                  <label class="form-linea__label" for="input-gasto-importe">
+                    Importe (€)
+                  </label>
+                  <input
+                    id="input-gasto-importe"
+                    name="importe"
+                    type="text"
+                    inputmode="decimal"
+                    class="form-linea__input"
+                    autocomplete="off"
+                  />
+                </div>
+                <button type="submit" class="boton boton--primario">
+                  Añadir gasto
+                </button>
+              </form>
+              <ul id="lista-gastos" class="lista-items"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="panel-rapido"
+          class="panel-rapido"
+          aria-labelledby="rapido-titulo"
+          hidden
+        >
+          <h2 id="rapido-titulo" class="panel-rapido__titulo">Formulario rápido</h2>
+          <p class="panel-rapido__texto">
+            Introduce el total de ingresos y el total de gastos del mes. Se guardarán
+            como una sola línea cada uno.
+          </p>
+          <p
+            id="error-rapido"
+            class="mensaje-error"
+            role="alert"
+            hidden
+          ></p>
+          <form id="form-rapido" class="form-rapido" novalidate>
+            <div class="form-rapido__grupo">
+              <label class="form-rapido__label" for="input-rapido-ingresos">
+                Total ingresos (€)
+              </label>
+              <input
+                id="input-rapido-ingresos"
+                name="totalIngresos"
+                type="text"
+                inputmode="decimal"
+                class="form-rapido__input"
+                autocomplete="off"
+              />
+            </div>
+            <div class="form-rapido__grupo">
+              <label class="form-rapido__label" for="input-rapido-gastos">
+                Total gastos (€)
+              </label>
+              <input
+                id="input-rapido-gastos"
+                name="totalGastos"
+                type="text"
+                inputmode="decimal"
+                class="form-rapido__input"
+                autocomplete="off"
+              />
+            </div>
+            <button type="submit" class="boton boton--primario">
+              Aplicar totales
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <section class="historial" aria-labelledby="historial-titulo">
+        <h2 id="historial-titulo" class="historial__titulo">Historial de movimientos</h2>
+        <p class="historial__texto">
+          Todos los ingresos y gastos guardados en este dispositivo, ordenados del más
+          reciente al más antiguo.
+        </p>
+        <div
+          class="historial__contenedor"
+          role="region"
+          aria-label="Tabla de historial de ingresos y gastos"
+          aria-live="polite"
+          tabindex="0"
+        >
+          <table class="historial__tabla">
+            <caption class="historial__caption">
+              Movimientos registrados
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Fecha y hora</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Concepto</th>
+                <th scope="col">Importe</th>
+              </tr>
+            </thead>
+            <tbody id="historial-cuerpo"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="acciones-globales" aria-label="Acciones globales">
+        <button type="button" id="boton-reset" class="boton boton--peligro">
+          Restablecer datos
+        </button>
+      </section>
+    </main>
+
+    <dialog id="modal-reset" class="modal" aria-labelledby="modal-reset-titulo">
+      <div class="modal__contenido">
+        <h2 id="modal-reset-titulo" class="modal__titulo">
+          ¿Restablecer todos los datos?
+        </h2>
+        <p class="modal__texto">
+          Se borrarán ingresos, gastos, el historial visible y las preferencias guardadas
+          en este navegador. Esta acción no se puede deshacer.
+        </p>
+        <div class="modal__acciones">
+          <button type="button" id="modal-reset-cancelar" class="boton boton--secundario">
+            Cancelar
+          </button>
+          <button type="button" id="modal-reset-confirmar" class="boton boton--peligro">
+            Sí, restablecer
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="assets/js/app.js" defer></script>
+  </body>
+</html>
